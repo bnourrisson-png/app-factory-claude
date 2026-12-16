@@ -9,3 +9,26 @@ node_modules/
 *.p12
 .env
 .env.*
+*.b64
+*.key
+*.p8
+keystore.properties
+local.properties
+google-services.json
+# build outputs and local files
+dist/
+out/
+build/
+*.apk
+*.aab
+*.exe
+*.dmg
+*.pdf
+.venv/
+*.log
+.vscode/
+.idea/
+Thumbs.db
+# local Claude settings
+.claude/settings.local.json
+CLAUDE.local.md
