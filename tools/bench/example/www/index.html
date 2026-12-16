@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example app</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 16px; }
+  button { min-height: 48px; padding: 0 16px; font-size: 16px; }
+  #welcome, #main { display: none; }
+  .item { padding: 8px 0; border-bottom: 1px solid #ccc; }
+  .item.done { text-decoration: line-through; }
+</style>
+</head>
+<body>
+<section id="welcome">
+  <h1>Welcome</h1>
+  <button id="start">Start</button>
+</section>
+<section id="main">
+  <input id="text" placeholder="New item">
+  <button id="add">Add</button>
+  <div id="list"></div>
+  <p>Device: <span id="dev">not connected</span> <button id="connect">Connect</button></p>
+</section>
+<script src="js/build.js"></script>
+<script>
+  // Test hook: benches set window.APP_TEST before this script runs.
+  const T = window.APP_TEST || {};
+  const show = id => { for (const s of ['welcome', 'main']) document.getElementById(s).style.display = s === id ? 'block' : 'none'; };
+  show(T.skipOnboarding ? 'main' : 'welcome');
+  document.getElementById('start').onclick = () => show('main');
+
+  const list = document.getElementById('list');
+  document.getElementById('add').onclick = () => {
+    const v = document.getElementById('text').value.trim();
+    if (!v) return;
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.textContent = v;
+    let timer;  // long press = mark done
+    d.addEventListener('touchstart', () => { timer = setTimeout(() => d.classList.toggle('done'), 550); });
+    d.addEventListener('touchend', () => clearTimeout(timer));
+    list.appendChild(d);
+    document.getElementById('text').value = '';
+  };
+
+  // Hardware goes through one transport object. A bench can replace it with a fake.
+  const transport = window.FakeTransport || {
+    async connect() { throw new Error('no real device in this example'); }
+  };
+  document.getElementById('connect').onclick = async () => {
+    try {
+      const info = await transport.connect();
+      document.getElementById('dev').textContent = 'connected to ' + info.name;
+    } catch (e) {
+      document.getElementById('dev').textContent = 'failed: ' + e.message;
+    }
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# Electron builds for Windows (installer + portable) and macOS (dmg),
+# published together as one GitHub Release with SHA256SUMS.
+# Copy to .github/workflows/desktop.yml in the desktop repository.
+#
+# Expects electron-builder in devDependencies and its config in package.json
+# ("build" key) with targets: win: nsis + portable, mac: dmg.
+# Builds are unsigned: Windows SmartScreen and macOS Gatekeeper will warn.
+# Code signing and notarization need paid certificates; add them later with
+# electron-builder's CSC_LINK / CSC_KEY_PASSWORD / APPLE_* secrets.
+#
+# If the desktop app wraps the same web code as the mobile app, copy the web
+# folder from the main repository before pushing (make it a release step).
+name: desktop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: windows-latest
+            args: --win nsis portable
+          - os: macos-latest
+            args: --mac dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder ${{ matrix.args }} --publish never
+
+      - name: Collect
+        shell: bash
+        run: |
+          mkdir -p out
+          find dist -maxdepth 1 -type f \( -name '*.exe' -o -name '*.dmg' \) -exec cp {} out/ \;
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.os }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Checksums and Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="desktop-v${VERSION}-${GITHUB_RUN_NUMBER}"
+          (cd out && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+          gh release create "$TAG" out/* \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes "Desktop version ${VERSION}, commit ${GITHUB_SHA::7}. Unsigned builds. Check files against SHA256SUMS."
