@@ -101,4 +101,6 @@ flowchart LR
 
 [MIT](LICENSE). Use it, adapt it, share what you learn.
 
+> Independent project, not affiliated with or endorsed by Anthropic. "Claude" is a trademark of Anthropic, PBC; it is used here only to say which assistant the method is written for.
+
 <p align="center"><img src="assets/logo.svg" alt="" width="48"></p>
