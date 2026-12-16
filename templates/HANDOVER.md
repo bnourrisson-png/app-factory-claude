@@ -36,7 +36,7 @@ Read **first** in every new conversation of this Project. It replaces re-reading
 3. New version: branch `vX.Y`, worktrees per phase, benches, reviewer for big features, user guide, fingerprint, merge `main` → CI → deliverables → computer folder → this file.
 
 ## 5. Security (mandatory)
-- **Never** print, commit or send: [signing key and password: location], [licence private key: location], [API keys: location], [private data files: location].
+- **Never** print, commit or send: [signing key and password: location], [other private keys: location], [API keys: location], [private data files: location].
 - [Other rules.]
 
 ## 6. Open

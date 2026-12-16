@@ -20,14 +20,14 @@ CODE
 
 FILES ON MY COMPUTER
 - Never overwrite or delete an existing file: always a new name.
-- Design files ([CAD, 3D, …]): use as they are, do not modify or interpret them.
+- Reference files ([e.g. designs, signed documents]): use as they are, do not modify or interpret them.
 
 SECURITY
-- Never print, show or commit: [signing key and password], [licence private key], [issued licences], [private data files].
+- Never print, show or commit: [signing key and password], [other private keys], [private data files].
 
 END OF SESSION
 - Update the handover file (one conversation at a time; re-read just before writing).
 
 STYLE
-- [Language], [short answers]. Official emails: formal register.
+- [Language], [short answers].
 ```

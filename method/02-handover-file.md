@@ -27,7 +27,7 @@ Template: [`templates/HANDOVER.md`](../templates/HANDOVER.md).
 
 ## What makes a good entry
 
-- **Dated decisions**: "USB stays off by default (decided 16 Dec.)". Without the date, a later conversation may "fix" it.
+- **Dated decisions**: "Dark mode stays off by default (decided 3 Mar.)". Without the date, a later conversation may "fix" it.
 - **Refused ideas are kept**, marked refused, so nobody proposes them again.
 - **Exact identifiers**: commit hashes, release names, file paths, checksums (shortened).
 - **"To check on real hardware"** lists: automated benches cannot see everything.

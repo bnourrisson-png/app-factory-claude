@@ -1,6 +1,6 @@
 # 9. Known pitfalls
 
-Things that actually went wrong, and the fix.
+Common pitfalls, and the fix.
 
 | Pitfall | Fix |
 |---|---|
@@ -14,7 +14,5 @@ Things that actually went wrong, and the fix.
 | A file over the transfer limit could not be sent to the computer | Generate a temporary GitHub asset link (`curl -s -o /dev/null -w '%{redirect_url}' -H 'Accept: application/octet-stream' …/releases/assets/ID`) and download it on the computer |
 | The user guide showed screenshots of the previous version | Add "refresh screenshots" to the release checklist when the interface changes |
 | The desktop app ran last version's web code | The desktop repo copies the web folder from the main repo; make the copy a release step |
-| A free hosting plan delivered "secret" environment variables empty to functions | Check how your host treats secret variables on your plan before relying on them |
-| An antivirus flagged a new domain while its certificate propagated | Wait for propagation before announcing; do not add exceptions |
-| The desktop app could not open a serial device held by another app | Detect the timeout and show the user what to close, instead of hanging |
+| Secret environment variables do not always reach hosted functions | Check how your host treats secret variables on your plan before relying on them |
 | Old files piled up at the root of the deliverables folder | Keep only the last two versions at the root; move older ones into `Older versions/` |

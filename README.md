@@ -20,7 +20,7 @@
 
 A working method, templates and tools for building and shipping **real** applications with Claude and its sub-agents, as a solo developer or a small team.
 
-It comes from months of building a multi-platform app (Android, Windows, macOS, a small server and a website) almost entirely through Claude conversations. It contains the method only, not that app.
+It is a generic method: every example and template is fictional and refers to no real application.
 
 ## 🧭 How a version flows
 
