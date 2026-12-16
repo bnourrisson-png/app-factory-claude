@@ -2,6 +2,8 @@
 
 Two GitHub Actions workflows. Copy the one you need into `.github/workflows/` of your app's repository.
 
+> **Untested templates.** These workflows have not been run as they are. Adapt paths, Node and Java versions, and the electron-builder config to your project, then watch the first run.
+
 | File | Builds | Release name |
 |---|---|---|
 | [`android.yml`](android.yml) | Signed APK of a Capacitor app (`www/` + `android/`) | `v<version>-<run>` |
