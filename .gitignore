@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+# never commit these
+*.jks
+*.keystore
+*.pem
+*.p12
+.env
+.env.*
